@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de reseñas Google</title>
+<meta name="claude:search" content="Kit para una barbería: un cartel con código QR para pedir reseñas en Google Maps, plantillas para responder reseñas con botón de copiar, mensajes para pedir la reseña por WhatsApp o en el mesón, y reglas del equipo. Estilo cartel de barbería en negro, blanco y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, para el equipo de la barbería: directo y práctico
+   IDEA el cartel impreso que va en el mesón + el cuaderno de respuestas del local
+   PICTURE el cartel con el QR, grande, listo para imprimir
+   COLOUR blanco, tinta negra, rojo poste de barbero como acento; noche en negro
+   TYPE Archivo Narrow 700 + Inter
+   LAYOUT laptop: título arriba, cartel y reglas lado a lado; teléfono: título, cartel, reglas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e3e3e3,#2a2a2c);--card:light-dark(#f6f6f6,#18181a);--red:light-dark(#c8102e,#ff4d5e);--blue:light-dark(#1b4fd6,#7ea2ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Inter,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+h3{font-size:20px}
+p{margin:0 0 10px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--red)}
+.lead{color:var(--soft);max-width:62ch;margin-top:12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:stretch}
+.poster{background:#111;color:#fff;border-radius:6px;padding:28px 26px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(-45deg,#c8102e 0 12px,#fff 12px 24px,#1b4fd6 24px 36px,#fff 36px 48px)}
+.poster .brand{font:700 15px/1 "Archivo Narrow",sans-serif;letter-spacing:.02em;color:#bbb;margin-top:8px}
+.poster h3{font-size:clamp(28px,3.6vw,40px);margin:10px 0 4px;color:#fff}
+.poster .sub{color:#d8d8d8;font-size:15px;margin-bottom:16px}
+.qr{background:#fff;padding:12px;border-radius:4px;width:min(260px,70vw)}
+.qr svg{display:block;width:100%;height:auto}
+.stars{color:#ffcc33;font-size:26px;letter-spacing:4px;margin:14px 0 2px}
+.poster .foot{color:#bbb;font-size:13px}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.link{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.link code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;overflow-wrap:anywhere;flex:1 1 220px}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.ok{background:var(--red);border-color:var(--red);color:#fff}
+ol.rules{margin:6px 0 0;padding-left:20px}
+ol.rules li{margin-bottom:6px}
+.warn{border-left:4px solid var(--red)}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0 20px}
+label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+input,select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:220px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{background:transparent;color:var(--ink);border-color:var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.tpl{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tpl .when{font-size:13px;color:var(--soft);font-weight:600}
+.tpl .txt{white-space:pre-wrap}
+.tpl button{align-self:flex-start}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media print{.band:not(.print),.side,.lead,h1{display:none!important}.poster{width:100%;min-height:95vh;justify-content:center}.hero{display:block;margin:0}body{background:#fff}}
+@media(prefers-reduced-motion:no-preference){button.ok{transition:background .2s}}
+</style>
+</head>
+<body>
+<header class="band top print">
+<div class="wrap">
+<h1>Kit de reseñas en Google Maps</h1>
+<p class="lead">Cartel con QR para el mesón, plantillas para responder y mensajes para pedir la reseña. Todo apunta al enlace oficial de la ficha «Barberia Estudio Levels».</p>
+<div class="hero">
+<div class="poster" id="poster">
+<div class="brand">ESTUDIO LEVELS · PUENTE ALTO</div>
+<h3>¿Te gustó tu corte?</h3>
+<div class="sub">Escanea y déjanos tu reseña en Google.<br>Si puedes, sube una foto del corte.</div>
+<div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h39v39H0z"/><path stroke="#111111" d="M1 1.5h7m4 0h2m2 0h4m1 0h1m1 0h1m2 0h2m3 0h7M1 2.5h1m5 0h1m3 0h1m1 0h6m3 0h4m3 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h2m3 0h2m6 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h3m3 0h1m3 0h1m3 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m3 0h2m1 0h4m1 0h1m4 0h1m6 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 8.5h1m2 0h2m1 0h1m2 0h6m1 0h2M4 9.5h2m1 0h2m1 0h1m1 0h1m4 0h1m1 0h2m1 0h5m2 0h1m4 0h2M1 10.5h1m1 0h2m3 0h1m5 0h1m1 0h2m1 0h1m1 0h2m2 0h2m5 0h2m1 0h2M2 11.5h4m1 0h2m2 0h1m1 0h3m2 0h2m4 0h3m3 0h8M1 12.5h1m1 0h4m1 0h2m1 0h5m1 0h2m2 0h1m1 0h3m1 0h2m1 0h2m1 0h4M4 13.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h3m3 0h1m3 0h1m1 0h1m1 0h2m1 0h1M2 14.5h1m2 0h2m1 0h3m1 0h2m3 0h1m1 0h1m1 0h1m4 0h2m1 0h2m2 0h1m1 0h1M1 15.5h1m1 0h1m2 0h2m1 0h3m1 0h4m5 0h2m1 0h6m1 0h6M3 16.5h3m4 0h1m2 0h2m10 0h1m3 0h2m3 0h2m1 0h1M2 17.5h2m2 0h3m2 0h3m2 0h2m1 0h2m2 0h4m1 0h1m2 0h1m3 0h3M1 18.5h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h3m10 0h2M4 19.5h1m2 0h3m1 0h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1M3 20.5h1m4 0h1m1 0h1m1 0h1m5 0h4m1 0h1m2 0h1m1 0h2m3 0h2m1 0h1M1 21.5h1m4 0h3m2 0h3m1 0h2m5 0h6m1 0h3m1 0h2m1 0h2M3 22.5h1m2 0h1m3 0h1m4 0h1m3 0h1m4 0h1m1 0h11M1 23.5h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1m1 0h4m1 0h1m2 0h1m1 0h2m2 0h1M6 24.5h1m3 0h1m2 0h2m2 0h4m2 0h1m2 0h1m1 0h2m1 0h2m1 0h2M2 25.5h1m1 0h5m1 0h4m3 0h5m3 0h2m2 0h1m1 0h2m2 0h1M1 26.5h1m3 0h2m3 0h2m1 0h4m3 0h1m1 0h1m3 0h2m2 0h1m2 0h2m1 0h2M1 27.5h2m2 0h4m2 0h1m1 0h10m1 0h2m1 0h2m2 0h3m1 0h3M1 28.5h1m3 0h2m2 0h3m2 0h1m1 0h1m1 0h3m3 0h1m3 0h1m1 0h1m1 0h4M1 29.5h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h2m3 0h1m2 0h9m1 0h1m1 0h1M9 30.5h1m3 0h2m3 0h2m1 0h3m1 0h2m1 0h2m3 0h3M1 31.5h7m1 0h3m4 0h2m1 0h2m2 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 32.5h1m5 0h1m3 0h2m3 0h1m2 0h2m2 0h1m1 0h2m1 0h2m3 0h2M1 33.5h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h4m1 0h1m1 0h2m3 0h6m2 0h1M1 34.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h5m2 0h1m2 0h1m2 0h2m1 0h1m1 0h3M1 35.5h1m1 0h3m1 0h1m2 0h4m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m3 0h2m1 0h3M1 36.5h1m5 0h1m2 0h2m4 0h1m1 0h1m2 0h2m1 0h2m1 0h1m2 0h2m1 0h5M1 37.5h7m2 0h1m1 0h1m3 0h1m2 0h3m2 0h3m1 0h3m1 0h1m1 0h1m2 0h1"/></svg>
+</div>
+<div class="stars">★★★★★</div>
+<div class="foot">Toma 30 segundos. Nos ayuda muchísimo.</div>
+</div>
+<div class="side">
+<div class="box">
+<h3>Enlace para dejar reseña</h3>
+<div class="link"><code id="url">https://g.page/r/Cem6Z4ZJVQpFEAI/review</code><button data-copy="url">Copiar</button></div>
+<p class="note">Es el enlace que Google entrega en «Obtén más opiniones». Abre directo la ventana de estrellas.</p>
+</div>
+<div class="box">
+<h3>Reglas del equipo</h3>
+<ol class="rules">
+<li>Toda reseña se responde en menos de 48 horas, buena o mala.</li>
+<li>Una persona responsable por semana (la del turno de caja, por ejemplo).</li>
+<li>Nombrar al barbero cuando el cliente lo nombra.</li>
+<li>Variar las respuestas: nunca pegar la misma dos veces seguidas.</li>
+<li>Las malas se responden en público corto y amable, y el detalle se conversa por WhatsApp.</li>
+</ol>
+</div>
+<div class="box warn">
+<h3>Lo que Google no permite</h3>
+<p>No regalar nada a cambio de una reseña (descuentos, productos, sorteos) y no pedirla solo a los clientes contentos. Se le pide a todos, igual. Si Google lo detecta, borra reseñas o suspende la ficha.</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band alt">
+<div class="wrap">
+<h2>Respuestas listas para copiar</h2>
+<p class="lead">Escribe el nombre del cliente y del barbero, elige el tipo de reseña y copia. Si no tienes un nombre, déjalo vacío y la frase se arregla sola.</p>
+<div class="controls">
+<label for="cli">Nombre del cliente<input id="cli" placeholder="Ej: Jose" autocomplete="off"></label>
+<label for="bar">Barbero<input id="bar" list="barberos" placeholder="Ej: Enzo" autocomplete="off"></label>
+<datalist id="barberos"><option value="Felipe"><option value="Enzo"><option value="Vicente"><option value="Javier"><option value="Bastián"></datalist>
+<div class="tabs" role="group" aria-label="Tipo de reseña">
+<button data-k="5" aria-pressed="true">5 estrellas</button>
+<button data-k="4" aria-pressed="false">4 estrellas</button>
+<button data-k="mala" aria-pressed="false">1 a 3 estrellas</button>
+<button data-k="sin" aria-pressed="false">Solo estrellas</button>
+</div>
+</div>
+<div class="grid" id="tpls"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Cómo pedir la reseña</h2>
+<p class="lead">Lo que más pesa en Google es que lleguen reseñas nuevas todas las semanas. Hoy llegan unas 11 al mes sin pedirlas; con el QR y el mensaje el objetivo es 25 o más.</p>
+<div class="cols" id="asks"></div>
+</div>
+</section>
+
+<script>
+{
+const TPL={
+"5":[
+["Corta y cálida","¡Gracias{C}! Qué bueno que te fuiste contento{B}. Te esperamos en la próxima 💈"],
+["Nombra al barbero","Muchas gracias{C} 🙌 Se lo contamos a {b}, que le pone mucho cariño a cada corte. ¡Nos vemos pronto en el estudio!"],
+["Primera visita","¡Gracias por venir{C}! Para ser la primera vez, nos alegra que te hayas sentido cómodo{B}. Aquí tienes tu barbería en Puente Alto cuando la necesites."],
+["Cliente frecuente","Gracias{C} por seguir confiando en nosotros. Clientes como tú son los que hacen que Estudio Levels sea lo que es 🤝"],
+["Habla del ambiente","¡Gracias{C}! El ambiente lo armamos entre todos, y que lo notes es lo mejor que nos pueden decir. Te esperamos de vuelta."],
+["Habla de la asesoría","Gracias{C} 🙏 Para nosotros el corte parte por escuchar lo que buscas{B}. Nos alegra que el resultado te haya quedado bien."],
+["Vino con su hijo","¡Gracias{C}! Un gusto atenderlos{B}. Los esperamos a los dos para el próximo corte."],
+["Breve con emoji","¡Gracias por las 5 estrellas{C}! 🔥 Nos vemos en el próximo corte."]
+],
+"4":[
+["Agradece y pregunta","Gracias por tu reseña{C}. Nos alegra que te haya gustado{B}. Si hay algo que podamos hacer mejor para llegar a las 5 estrellas, nos encantaría saberlo: escríbenos al WhatsApp +56 9 4266 6172."],
+["Agradece sin preguntar","Muchas gracias{C} 🙌 Tomamos en cuenta cada comentario para seguir mejorando. Te esperamos de vuelta en el estudio."]
+],
+"mala":[
+["Molestia general","Hola{C}, lamentamos que tu visita no haya sido lo que esperabas. Queremos entender qué pasó y arreglarlo. ¿Nos escribes al WhatsApp +56 9 4266 6172? Lo vemos personalmente."],
+["Espera o atraso","Hola{C}, tienes razón en que esperar no es grato y te pedimos disculpas. Estamos ajustando los horarios de la agenda para que no se repita. Escríbenos al +56 9 4266 6172 y te compensamos la próxima visita."],
+["No le gustó el corte","Hola{C}, sentimos que el corte no haya quedado como querías. Si vuelves en los próximos días te lo corregimos sin costo. Escríbenos al +56 9 4266 6172 para darte hora."]
+],
+"sin":[
+["Sin texto, 5 estrellas","¡Gracias por las 5 estrellas{C}! 💈"],
+["Sin texto, otra versión","Gracias por tu calificación{C}. ¡Te esperamos pronto en Estudio Levels!"]
+]};
+const ASKS=[
+["WhatsApp después del corte","Hola {c} 👋 Gracias por venir hoy a Estudio Levels. Si te gustó tu corte con {b}, ¿nos dejas tu reseña en Google? Son 30 segundos y nos ayuda mucho: https://g.page/r/Cem6Z4ZJVQpFEAI/review"],
+["En el mesón, al cobrar","¿Te gustó cómo quedó? Si tienes un minuto, escanea este código y déjanos tu reseña en Google. Si quieres, súbele una foto del corte."],
+["Historia de Instagram","¿Te cortaste con nosotros este mes? Cuéntalo en Google 👇 https://g.page/r/Cem6Z4ZJVQpFEAI/review (pon el enlace en el sticker de link)"]
+];
+const $=s=>document.querySelector(s);
+let k="5";
+const fill=t=>{
+const c=$("#cli").value.trim(),b=$("#bar").value.trim();
+return t.replace(/\{C\}/g,c?", "+c:"").replace(/\{B\}/g,b?" con "+b:"").replace(/\{c\}/g,c||"").replace(/\{b\}/g,b||"el equipo").replace(/ {2,}/g," ");
+};
+const esc=s=>s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const card=(t,i,pre)=>`<div class="tpl"><div class="when">${esc(t[0])}</div><div class="txt" id="${pre}${i}">${esc(fill(t[1]))}</div><button class="ghost" data-copy="${pre}${i}">Copiar</button></div>`;
+const render=()=>{
+$("#tpls").innerHTML=TPL[k].map((t,i)=>card(t,i,"t")).join("");
+$("#asks").innerHTML=ASKS.map((t,i)=>card(t,i,"a")).join("");
+};
+document.querySelectorAll(".tabs button").forEach(btn=>btn.addEventListener("click",()=>{
+k=btn.dataset.k;
+document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
+render();
+}));
+["#cli","#bar"].forEach(s=>$(s).addEventListener("input",render));
+document.addEventListener("click",async e=>{
+const btn=e.target.closest("[data-copy]");
+if(!btn)return;
+const txt=document.getElementById(btn.dataset.copy).textContent;
+const old=btn.textContent;
+try{await navigator.clipboard.writeText(txt);btn.textContent="Copiado ✓";btn.classList.add("ok");}
+catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById(btn.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent="Seleccionado: Cmd+C";}
+setTimeout(()=>{btn.textContent=old;btn.classList.remove("ok");},1600);
+});
+render();
+}
+</script>
+</body>
+</html>
